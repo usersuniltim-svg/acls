@@ -1975,7 +1975,7 @@ export default function App() {
                   </div>
                   <div>
                     <h3 className="text-xl font-display font-black text-red-600 uppercase tracking-tight">Shock Advised!</h3>
-                    <p className="text-black text-xs font-black uppercase tracking-wider">CLEAR ALL STANDERS</p>
+                    <p className="text-black text-xs font-black uppercase tracking-wider">STAND CLEAR</p>
                     <p className={`text-[10px] font-mono font-bold mt-1 ${(state.pauseElapsedSeconds ?? 0) > 10 ? 'text-red-600 animate-pulse' : 'text-gray-600'}`}>
                       Hands off {state.pauseElapsedSeconds ?? 0}s. Keep pauses under 10s.
                     </p>
