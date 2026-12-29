@@ -435,7 +435,7 @@ export default function SavedCasesList({
               <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-2.5 text-amber-900 text-[10px]">
                 <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                 <p className="leading-relaxed font-medium">
-                  <strong>Accidental Save Prevention:</strong> Please review and explicitly verify that the resuscitation logs, drug history, and patient code are accurate before committing this record to Firestore.
+                  <strong>Accidental Save Prevention:</strong> Please review and explicitly verify that the resuscitation logs, drug history, and patient code are accurate before saving this case.
                 </p>
               </div>
 
@@ -502,7 +502,7 @@ export default function SavedCasesList({
                       : 'bg-gray-200 text-gray-500 cursor-not-allowed opacity-60'
                   }`}
                 >
-                  Confirm & Commit to Firestore
+                  Confirm & Save Case
                 </button>
               </div>
             </motion.div>
@@ -518,16 +518,17 @@ export default function SavedCasesList({
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg p-6 bg-white border border-gray-300 rounded-2xl space-y-4 text-left relative shadow-2xl max-h-[85vh] flex flex-col text-black"
+              className="w-full max-w-lg p-5 sm:p-6 bg-white border border-gray-300 rounded-2xl gap-4 text-left relative shadow-2xl max-h-[85vh] flex flex-col text-black"
             >
               <button
                 onClick={() => setViewingCase(null)}
+                aria-label="Close case details"
                 className="absolute top-4 right-4 text-gray-500 hover:text-black p-1 rounded-lg bg-gray-100 hover:bg-gray-200 border-none cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
 
-              <div className="flex items-center gap-3 border-b border-gray-200 pb-3 shrink-0">
+              <div className="flex items-center gap-3 border-b border-gray-200 pb-3 pr-8 shrink-0">
                 <div className="p-2.5 bg-red-100 border border-red-300 rounded-xl text-red-600">
                   <FileText className="w-5 h-5" />
                 </div>
@@ -539,8 +540,11 @@ export default function SavedCasesList({
                 </div>
               </div>
 
+              {/* Everything between the header and the buttons scrolls, so on a
+                  small screen the Close and Export buttons always stay in view. */}
+              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain space-y-4 pr-1 custom-scrollbar">
               {/* Case Stats */}
-              <div className="grid grid-cols-3 gap-2 py-1 shrink-0 text-center font-mono">
+              <div className="grid grid-cols-3 gap-2 py-1 text-center font-mono">
                 <div className="bg-gray-50 p-2 rounded-xl border border-gray-200">
                   <span className="text-[8px] text-gray-600 uppercase block font-bold">CPR Cycles</span>
                   <span className="text-sm font-bold text-black">{viewingCase.cprCycleCount}</span>
@@ -559,7 +563,7 @@ export default function SavedCasesList({
               {(() => {
                 const metrics = viewingCase.metrics ?? calculateResuscitationMetrics(viewingCase.clinicalEvents, viewingCase.logs);
                 return (
-                  <div className="space-y-2 shrink-0">
+                  <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-[8.5px] uppercase tracking-wider text-black font-bold">Objective Timeline Metrics</span>
                       <span className="text-[7.5px] uppercase tracking-wider text-gray-500 font-mono">Event-derived</span>
@@ -595,7 +599,7 @@ export default function SavedCasesList({
               })()}
 
               {/* Event Logs Stream */}
-              <div className="flex-1 overflow-y-auto space-y-2 p-3 bg-gray-50 rounded-xl border border-gray-200 custom-scrollbar min-h-[180px]">
+              <div className="space-y-2 p-3 bg-gray-50 rounded-xl border border-gray-200">
                 <span className="text-[8.5px] uppercase tracking-wider text-black font-bold block border-b border-gray-200 pb-1">
                   Chronological Event Stream
                 </span>
@@ -618,6 +622,7 @@ export default function SavedCasesList({
                   </div>
                 </div>
               )}
+              </div>
 
               <div className="pt-2 border-t border-gray-200 flex flex-wrap justify-between items-center text-[9px] text-black font-bold shrink-0 gap-2">
                 <span>Signed by: <strong className="text-black">{viewingCase.certifiedBy}</strong> ({viewingCase.councilRegistration})</span>
